@@ -1,0 +1,12 @@
+__demo_backup/
+.pathrefactor_backup/
+__demo_frozen.json
+__demo_mapping.json
+__demo_report.json
+__pycache__/
+*.pyc
+
+# 私人构建过程文档（不推到 GitHub）
+原始需求+qwen对话上下文.md
+需求+实现.md
+
