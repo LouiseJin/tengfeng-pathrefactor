@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-03-13T06:25:59Z",
+  "root": "C:\\Users\\Louise\\Desktop\\论坛\\腾峰项目文件路径大规模修改方法与工具及skill\\__demo_old",
+  "entries": [
+    {
+      "sha256": "38914efa93c08f45ea0c7136a82cb67d477ac0d5c5f200fce8ce203000c8c403",
+      "path": "main.py",
+      "size": 64,
+      "mtime": 1773383108.0098314
+    },
+    {
+      "sha256": "e937ffae5fa61b060ede5f07cfc9cf8fef6fd7b24e5bb31caf902e6607cd8909",
+      "path": "src/a.py",
+      "size": 18,
+      "mtime": 1773383103.6455278
+    }
+  ]
+}
+

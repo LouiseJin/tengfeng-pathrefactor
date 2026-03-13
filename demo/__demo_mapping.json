@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-03-13T06:25:59Z",
+  "new_root": "C:\\Users\\Louise\\Desktop\\论坛\\腾峰项目文件路径大规模修改方法与工具及skill\\__demo_new",
+  "mapping": {
+    "main.py": "main.py",
+    "src/a.py": "app/a.py"
+  }
+}
+

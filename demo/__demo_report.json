@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-03-13T06:25:59Z",
+  "new_root": "C:\\Users\\Louise\\Desktop\\论坛\\腾峰项目文件路径大规模修改方法与工具及skill\\__demo_new",
+  "frozen_root": "C:\\Users\\Louise\\Desktop\\论坛\\腾峰项目文件路径大规模修改方法与工具及skill\\__demo_old",
+  "stats": {
+    "old_entries": 2,
+    "new_entries": 2,
+    "mapped": 2,
+    "unmatched_old": 0,
+    "unmatched_new": 0,
+    "ambiguous_old_multi": 0,
+    "ambiguous_new_multi": 0,
+    "ambiguous_many_to_many": 0
+  },
+  "ambiguous": {
+    "old_multi": {},
+    "new_multi": {},
+    "many_to_many": {}
+  },
+  "unmatched_old_paths": [],
+  "unmatched_new_paths": []
+}
+

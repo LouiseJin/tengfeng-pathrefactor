@@ -328,60 +328,116 @@ def cmd_replace(
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="pathrefactor",
-        description="基于文件内容 SHA256 的路径映射与批量替换工具（语言无关）",
+        description=(
+            "基于文件内容 SHA256 的路径映射与批量替换工具（语言无关） / "
+            "Content-hash based path mapping & batch rewrite tool (language-agnostic)"
+        ),
     )
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    p_freeze = sub.add_parser("freeze", help="冻结旧结构，生成 frozen_sha_map.json")
-    p_freeze.add_argument("--root", required=True, type=Path, help="旧项目根目录")
-    p_freeze.add_argument("--out", required=True, type=Path, help="输出 JSON 路径")
+    p_freeze = sub.add_parser(
+        "freeze",
+        help="冻结旧结构，生成 frozen_sha_map.json / Freeze old tree and generate frozen_sha_map.json",
+    )
+    p_freeze.add_argument(
+        "--root",
+        required=True,
+        type=Path,
+        help="旧项目根目录 / Old project root directory",
+    )
+    p_freeze.add_argument(
+        "--out",
+        required=True,
+        type=Path,
+        help="输出 JSON 路径 / Output JSON file path",
+    )
     p_freeze.add_argument(
         "--ignore",
         default="",
-        help="额外忽略目录名，逗号分隔（例如: .git,node_modules,dist）",
+        help="额外忽略目录名，逗号分隔（例如: .git,node_modules,dist）/ Extra directory names to ignore, comma separated",
     )
 
-    p_map = sub.add_parser("map", help="扫描新结构，对 frozen 生成 path_mapping.json")
-    p_map.add_argument("--root", required=True, type=Path, help="新项目根目录")
-    p_map.add_argument("--frozen", required=True, type=Path, help="freeze 生成的 JSON")
-    p_map.add_argument("--out", required=True, type=Path, help="输出映射 JSON（old->new）")
-    p_map.add_argument("--report", required=True, type=Path, help="输出报告 JSON（冲突/未匹配）")
+    p_map = sub.add_parser(
+        "map",
+        help="扫描新结构，对 frozen 生成 path_mapping.json / Scan new tree and build path_mapping.json from frozen data",
+    )
+    p_map.add_argument(
+        "--root",
+        required=True,
+        type=Path,
+        help="新项目根目录 / New project root directory",
+    )
+    p_map.add_argument(
+        "--frozen",
+        required=True,
+        type=Path,
+        help="freeze 生成的 JSON / JSON produced by `freeze`",
+    )
+    p_map.add_argument(
+        "--out",
+        required=True,
+        type=Path,
+        help="输出映射 JSON（old->new）/ Output mapping JSON (old->new)",
+    )
+    p_map.add_argument(
+        "--report",
+        required=True,
+        type=Path,
+        help="输出报告 JSON（冲突/未匹配）/ Output report JSON (conflicts/unmatched)",
+    )
     p_map.add_argument(
         "--ignore",
         default="",
-        help="额外忽略目录名，逗号分隔",
+        help="额外忽略目录名，逗号分隔 / Extra directory names to ignore, comma separated",
     )
 
-    p_replace = sub.add_parser("replace", help="按映射批量替换代码中的路径字符串")
-    p_replace.add_argument("--root", required=True, type=Path, help="代码扫描根目录（通常是新项目根）")
-    p_replace.add_argument("--mapping", required=True, type=Path, help="map 生成的 JSON")
+    p_replace = sub.add_parser(
+        "replace",
+        help="按映射批量替换代码中的路径字符串 / Batch-rewrite path strings in code according to mapping.json",
+    )
+    p_replace.add_argument(
+        "--root",
+        required=True,
+        type=Path,
+        help="代码扫描根目录（通常是新项目根）/ Root directory to scan (usually new project root)",
+    )
+    p_replace.add_argument(
+        "--mapping",
+        required=True,
+        type=Path,
+        help="map 生成的 JSON / JSON produced by `map`",
+    )
     p_replace.add_argument(
         "--ext",
         default=".py,.js,.ts,.tsx,.jsx,.json,.md,.txt,.yaml,.yml,.toml,.ini,.env,.cfg",
-        help="扫描的文件扩展名白名单，逗号分隔（留空表示不限制）",
+        help="扫描的文件扩展名白名单，逗号分隔（留空表示不限制）/ Whitelist of file extensions to scan, comma separated (empty = no limit)",
     )
     p_replace.add_argument(
         "--ignore",
         default="",
-        help="额外忽略目录名，逗号分隔",
+        help="额外忽略目录名，逗号分隔 / Extra directory names to ignore, comma separated",
     )
     p_replace.add_argument(
         "--old-prefix",
         default=None,
-        help="旧绝对路径前缀（用于把 old_rel 映射成旧绝对路径进行替换）",
+        help="旧绝对路径前缀（用于把 old_rel 映射成旧绝对路径进行替换）/ Old absolute path prefix to build absolute old paths",
     )
     p_replace.add_argument(
         "--new-prefix",
         default=None,
-        help="新绝对路径前缀（用于生成替换目标绝对路径）",
+        help="新绝对路径前缀（用于生成替换目标绝对路径）/ New absolute path prefix to build replacement paths",
     )
     p_replace.add_argument(
         "--backup-dir",
         default=None,
         type=Path,
-        help="备份目录（默认不备份；建议设置为 .pathrefactor_backup）",
+        help="备份目录（默认不备份；建议设置为 .pathrefactor_backup）/ Backup directory (no backup by default; .pathrefactor_backup is recommended)",
     )
-    p_replace.add_argument("--dry-run", action="store_true", help="只预览改动，不落盘")
+    p_replace.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="只预览改动，不落盘 / Preview changes only, do not write files",
+    )
 
     return p
 
